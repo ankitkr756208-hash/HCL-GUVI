@@ -41,9 +41,10 @@ export function InterviewChat() {
 
     startTransition(async () => {
       try {
+        const timestamp = Date.now();
         setMessages([
           {
-            id: 'init',
+            id: `init-${timestamp}`,
             role: 'bot',
             content: `Hello! I'm CareerCoachAI. I'll be your interviewer today for the ${jobRole} position (${interviewMode} interview). Let's get started.`,
           },
@@ -56,7 +57,7 @@ export function InterviewChat() {
         setMessages((prev) => [
           ...prev,
           {
-            id: 'q-0',
+            id: `q-0-${timestamp}`,
             role: 'bot',
             content: generatedQuestions[0],
           },
@@ -70,7 +71,8 @@ export function InterviewChat() {
         router.push('/');
       }
     });
-  }, [jobRole, interviewMode, router, toast]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [jobRole, interviewMode, router]);
 
   useEffect(() => {
     if (scrollAreaRef.current) {
@@ -90,7 +92,7 @@ export function InterviewChat() {
 
     const currentQuestion = questions[currentQuestionIndex];
     const userMessage: Message = {
-      id: `u-${currentQuestionIndex}`,
+      id: `u-${currentQuestionIndex}-${Date.now()}`,
       role: 'user',
       content: userInput,
     };
@@ -116,14 +118,14 @@ export function InterviewChat() {
         if (nextQuestionIndex < questions.length) {
             setCurrentQuestionIndex(nextQuestionIndex);
             const nextBotMessage: Message = {
-                id: `q-${nextQuestionIndex}`,
+                id: `q-${nextQuestionIndex}-${Date.now()}`,
                 role: 'bot',
                 content: questions[nextQuestionIndex],
             };
             setMessages((prev) => [...prev, nextBotMessage]);
         } else {
             const endBotMessage: Message = {
-                id: 'end',
+                id: `end-${Date.now()}`,
                 role: 'bot',
                 content: "That's all the questions I have. Great job! I'm now generating your summary report.",
             };
